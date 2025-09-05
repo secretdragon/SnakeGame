@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 贪吃蛇游戏</h1>
+            <p>使用方向键控制蛇的移动，吃到食物获得分数！</p>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-info">
+                <div class="score-board">
+                    <div class="score">
+                        <span class="label">得分:</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="high-score">
+                        <span class="label">最高分:</span>
+                        <span id="highScore">0</span>
+                    </div>
+                </div>
+                
+                <div class="speed-control">
+                    <label for="speedSlider">游戏速度:</label>
+                    <div class="speed-slider-container">
+                        <input type="range" id="speedSlider" min="50" max="300" value="150" step="10">
+                        <span id="speedValue">150ms</span>
+                    </div>
+                    <div class="speed-labels">
+                        <span>1级</span>
+                        <span>10级</span>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="startBtn" class="btn btn-primary">开始游戏</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+                    <button id="resetBtn" class="btn btn-danger">重新开始</button>
+                </div>
+                
+                <div class="game-status">
+                    <span id="gameStatus">按开始游戏按钮开始</span>
+                </div>
+            </div>
+            
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+                <div id="gameOverlay" class="game-overlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">游戏结束</h2>
+                        <p id="overlayMessage">你的得分: <span id="finalScore">0</span></p>
+                        <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>游戏说明</h3>
+            <ul>
+                <li>使用 ↑↓←→ 方向键控制蛇的移动</li>
+                <li>吃到红色食物可以获得分数</li>
+                <li>蛇身会随着吃食物而变长</li>
+                <li>撞到墙壁或自己的身体游戏结束</li>
+                <li>按空格键可以暂停/继续游戏</li>
+                <li>使用速度滑块调节游戏速度（1级=慢，10级=快）</li>
+                <li>速度设置会自动保存到本地</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
